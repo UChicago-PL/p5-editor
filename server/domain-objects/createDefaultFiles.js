@@ -10,7 +10,7 @@ const defaultHTML = `<!DOCTYPE html>
 <html>
   <head>  
     <title>Sketch</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.3.1/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.4.0/p5.js"></script>
     <link rel="stylesheet" type="text/css" href="style.css">
     <meta charset="utf-8" />
 
