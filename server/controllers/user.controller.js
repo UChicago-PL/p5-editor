@@ -441,13 +441,18 @@ export async function submitGHRepo(req, res) {
     return;
   }
 
+  const replacements = {
+    OWNER: owner
+  };
+  const projectName = Object
+        .entries(replacements)
+        .reduce((projectName, [k, v]) => projectName.replace(k, v),
+                edition.projectNameTemplate);
+
   const submissionId = `${Math.floor(Math.random() * 100000000000000000000)}`;
   createMergeRequest({
     token: req.user.githubToken,
-    // TODO: We need to figure out what the project namespace is in
-    // the case of CS111. This should probably be another environment
-    // variable.
-    projectName: `samcohen/${edition.repoName}-${owner}`,
+    projectName,
     title: `Submit ${humanReadableName}`,
     /* eslint max-len: 0 */
     description: `
