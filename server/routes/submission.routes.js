@@ -20,7 +20,7 @@ export function getSubmissionForUser(username) {
 }
 
 router.get('/get-all-submissions', (req, res) => {
-  if (!req.user || !req.user.github || !req.user.githubToken || !req.user.username) {
+  if (!req.user || !req.user.gitlab || !req.user.gitlabToken || !req.user.username) {
     res.status(404).json({ success: false, message: 'You must be logged in to complete this action.' });
     return;
   }

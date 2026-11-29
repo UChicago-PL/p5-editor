@@ -17,14 +17,14 @@ function SocialLoginPanel(props) {
     <>
       <p className="account__social-text">{t('AccountView.SocialLoginDescription')}</p>
       <div className="account__social-stack">
-        <SocialAuthButton service={SocialAuthButton.services.gitlab} linkStyle isConnected={!!user.github} />
+        <SocialAuthButton service={SocialAuthButton.services.gitlab} linkStyle isConnected={!!user.gitlab} />
       </div>
     </>
   );
 }
 
 SocialLoginPanel.propTypes = {
-  user: PropTypes.shape({ github: PropTypes.string }).isRequired,
+  user: PropTypes.shape({ gitlab: PropTypes.string }).isRequired,
   t: PropTypes.func.isRequired
 };
 

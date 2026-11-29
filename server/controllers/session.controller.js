@@ -24,7 +24,7 @@ export function createSession(req, res, next) {
 
 export function getSession(req, res) {
   if (req.user) {
-    UserAllowList.findOne({ github: req.user?.username })
+    UserAllowList.findOne({ gitlab: req.user?.username })
       .then((x) => {
         const response = userResponse(req.user);
         response.editionAuthState = x.authState || 'unauthed';

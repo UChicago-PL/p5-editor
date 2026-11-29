@@ -3,10 +3,10 @@ import Submission from '../models/submission';
 import { serverSideRender } from '../controllers/embed.controller';
 import { get404Sketch } from '../views/404Page';
 import { injectPrelude, last } from '../../client/utils/cs111Prelude';
-import { getEditionForGithub } from '../routes/courseEdition.routes';
+import { getEditionForGitlab } from '../routes/courseEdition.routes';
 
 function allowedToShow(username) {
-  return getEditionForGithub(username)
+  return getEditionForGitlab(username)
     .then((x) => {
       console.log(x);
       return x?.accessAllowed || false;
@@ -24,8 +24,8 @@ router.get('/preview/:submission_id/', (req, res) => {
         return;
       }
       console.log(projects);
-      const github = projects[0].username;
-      allowedToShow(github)
+      const gitlab = projects[0].username;
+      allowedToShow(gitlab)
         .then((x) => {
           if (!x) {
             get404Sketch((html) => res.send(html));

@@ -40,25 +40,25 @@ passport.use(
       scope: ['api']
     },
     (req, accessToken, refreshToken, profile, done) => {
-      User.findOne({ github: profile.username }, (findByGithubErr, existingUser) => {
+      User.findOne({ gitlab: profile.username }, (findByGitlabErr, existingUser) => {
         if (existingUser) {
           // if after the login, the user exists in the database but with a different email
-          // then they have already logged in with a different github account
+          // then they have already logged in with a different gitlab account
           if (req.user && req.user.email !== existingUser.email) {
             done(new Error('GitLab account is already linked to another account.'));
             return;
           }
-          existingUser.githubToken = accessToken;
+          existingUser.gitlabToken = accessToken;
           existingUser.save(() => done(null, existingUser));
           return;
         }
         const emails = getEmails(profile.emails);
         const primaryEmail = emails[0];
-        // otherwise, if the user exists in the database but is missing a github assocation,
-        // populate the github field
+        // otherwise, if the user exists in the database but is missing a gitlab assocation,
+        // populate the gitlab field
         if (req.user) {
-          req.user.github = profile.username;
-          req.user.githubToken = accessToken;
+          req.user.gitlab = profile.username;
+          req.user.gitlabToken = accessToken;
           req.user.verified = User.EmailConfirmation.Verified;
           req.user.save(() => done(null, req.user));
           return;
@@ -68,9 +68,9 @@ passport.use(
         User.findByEmail(emails, (findByEmailErr, existingEmailUser) => {
           if (existingEmailUser) {
             existingEmailUser.email = existingEmailUser.email || primaryEmail;
-            existingEmailUser.github = profile.username;
+            existingEmailUser.gitlab = profile.username;
             existingEmailUser.username = existingEmailUser.username || profile.username;
-            existingEmailUser.githubToken = accessToken;
+            existingEmailUser.gitlabToken = accessToken;
             existingEmailUser.name = existingEmailUser.name || profile.displayName;
             existingEmailUser.verified = User.EmailConfirmation.Verified;
             existingEmailUser.save(() => done(null, existingEmailUser));
@@ -82,7 +82,7 @@ passport.use(
             (findByUsernameErr, existingUsernameUser) => {
               if (existingUsernameUser) {
                 existingUsernameUser.verified = User.EmailConfirmation.Verified;
-                existingUsernameUser.githubToken = accessToken;
+                existingUsernameUser.gitlabToken = accessToken;
                 existingUsernameUser.username = profile.username;
                 existingUsernameUser.save((saveErr) => {
                   if (saveErr) {
@@ -94,9 +94,9 @@ passport.use(
               }
               const user = new User();
               user.email = primaryEmail;
-              user.github = profile.username;
+              user.gitlab = profile.username;
               user.username = profile.username;
-              user.githubToken = accessToken;
+              user.gitlabToken = accessToken;
               user.name = profile.displayName;
               user.verified = User.EmailConfirmation.Verified;
               user.save((saveErr) => {
@@ -107,7 +107,7 @@ passport.use(
               });
 
               const userAllowListItem = new UserAllowlist();
-              userAllowListItem.github = profile.username;
+              userAllowListItem.gitlab = profile.username;
               userAllowListItem.studyParticipant = false;
               userAllowListItem.edition = 'unknown';
               userAllowListItem.authState = 'unauthed';

@@ -22,7 +22,7 @@ export function userResponse(user) {
     verified: user.verified,
     id: user._id,
     totalSize: user.totalSize,
-    github: user.github
+    gitlab: user.gitlab
   };
 }
 
@@ -284,8 +284,8 @@ export function updateSettings(req, res) {
 
 export function unlinkGitlab(req, res) {
   if (req.user) {
-    req.user.github = undefined;
-    req.user.githubToken = undefined;
+    req.user.gitlab = undefined;
+    req.user.gitlabToken = undefined;
     saveUser(res, req.user);
     return;
   }
@@ -403,7 +403,7 @@ async function prepPR(data, prefix) {
 
 // TODO replace "repo" with "assignment" throughout
 export async function submitGHRepo(req, res) {
-  if (!req.user || !req.user.github || !req.user.githubToken) {
+  if (!req.user || !req.user.gitlab || !req.user.gitlabToken) {
     res.status(404).json({ success: false, message: 'You must be logged in to complete this action.' });
     return;
   }
@@ -423,10 +423,10 @@ export async function submitGHRepo(req, res) {
     res.status(300).json({ success: false, message: 'Incomplete request - no owner' });
     return;
   }
-  const allowListItem = await UserAllowlist.findOne({ github: req.user.github });
+  const allowListItem = await UserAllowlist.findOne({ gitlab: req.user.gitlab });
 
   if (!allowListItem) {
-    console.log('error on submitting for ', req.user.github);
+    console.log('error on submitting for ', req.user.gitlab);
     res.status(300).json({ success: false, message: 'Incomplete request - no allow list' });
     return;
   }
@@ -451,7 +451,7 @@ export async function submitGHRepo(req, res) {
 
   const submissionId = `${Math.floor(Math.random() * 100000000000000000000)}`;
   createMergeRequest({
-    token: req.user.githubToken,
+    token: req.user.gitlabToken,
     projectName,
     title: `Submit ${humanReadableName}`,
     /* eslint max-len: 0 */
@@ -489,12 +489,12 @@ export async function submitGHRepo(req, res) {
 }
 
 export function getGHRepos(req, res) {
-  if (!req.user || !req.user.github || !req.user.githubToken) {
+  if (!req.user || !req.user.gitlab || !req.user.gitlabToken) {
     res.status(404).json({ success: false, message: 'You must be logged in to complete this action.' });
     return;
   }
 
-  UserAllowlist.findOne({ github: req.user.github }).then((user) => {
+  UserAllowlist.findOne({ gitlab: req.user.gitlab }).then((user) => {
     Assignment.find({ released: true, edition: user.edition }, (err, assignments) => {
       if (err) {
         console.log(err);

@@ -35,9 +35,9 @@ function errorDisplay(submitState, classroomInvite) {
             go to this link <a href="https://editor.cs111.org/account">https://editor.cs111.org/account</a>
           </li>
           <li>
-            {'Click "Unlink Github Account", and then wait a few seconds for it to finish processing. '}
+            {'Click "Unlink GitLab Account", and then wait a few seconds for it to finish processing. '}
           </li>
-          <li>{'Click "Connect Github Account", and that will redirect you to the editor'}</li>
+          <li>{'Click "Connect GitLab Account", and that will redirect you to the editor'}</li>
         </ol>
       </div>
     );

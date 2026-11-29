@@ -47,7 +47,7 @@ export function updateProject(req, res) {
           res.status(400).json({ success: false });
           return;
         }
-        isPartOfStudy(req.user.github, (e, studyParticipant) => {
+        isPartOfStudy(req.user.gitlab, (e, studyParticipant) => {
           if (studyParticipant) {
             // eslint-disable-next-line no-use-before-define
             createLogItem({
@@ -348,7 +348,7 @@ export function createLogItem(props) {
 export function logRun(req, res) {
   console.log(
     `Log ${(req.params && req.params.project_id) || 'project undefined'} by ${
-      (req.user && req.user.github) || 'undefined user'
+      (req.user && req.user.gitlab) || 'undefined user'
     }`
   );
   Project.findById(req.params.project_id, (findProjectErr, project) => {
@@ -356,7 +356,7 @@ export function logRun(req, res) {
       res.status(403).send({ success: false, message: 'Session does not match owner of project.' });
       return;
     }
-    isPartOfStudy(req.user.github, (e, studyParticipant) => {
+    isPartOfStudy(req.user.gitlab, (e, studyParticipant) => {
       if (!studyParticipant) {
         res.status(403).json({ success: false, message: 'User is not part of study.' });
         return;

@@ -50,8 +50,8 @@ const userSchema = new Schema(
   {
     apiKeys: { type: [apiKeySchema] },
     email: { type: String },
-    github: { type: String, unique: true },
-    githubToken: { type: String },
+    gitlab: { type: String, unique: true },
+    gitlabToken: { type: String },
     name: { type: String, default: '' },
     password: { type: String },
     preferences: {

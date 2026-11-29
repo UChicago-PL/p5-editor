@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 
 const userAllowlistSchema = new Schema(
   {
-    github: { type: String, unique: true },
+    gitlab: { type: String, unique: true },
     type: {
       type: String,
       enum: ['user', 'professor']
@@ -28,7 +28,7 @@ if (process.env.NODE_ENV === 'development') {
 
   users.forEach((user) => {
     UserAllowlist.create(
-      { github: user, type: 'user', studyParticipant: true, edition: 'csp21', authState: 'unauthed' },
+      { gitlab: user, type: 'user', studyParticipant: true, edition: 'csp21', authState: 'unauthed' },
       () => {
         // there is a uniqueness constraint on usernames, so no duplicates will be created
         // ignore the uniqueness error
