@@ -358,7 +358,7 @@
     "LogIn": "log in",
     "SavedDifferentWindow": "The project you have attempted to save has been saved from another window.\n        Please refresh the page to see the latest version.",
     "LinkTitle": "Error Linking Account",
-    "LinkMessage": "There was a problem linking your {{serviceauth}} account to your CS111 account. Make sure that you are using a Github account that has been given permission to access this site."
+    "LinkMessage": "There was a problem linking your {{serviceauth}} account to your CS111 account. Make sure that you are using a Gitlab account that has been given permission to access this site."
   },
   "CollectionView": {
     "TitleCreate": "Create collection",
