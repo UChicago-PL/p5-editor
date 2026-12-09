@@ -1,4 +1,4 @@
-FROM node:16.20.2 AS base
+FROM node:18.20.8 AS base
 ENV APP_HOME=/usr/src/app \
   TERM=xterm
 RUN mkdir -p $APP_HOME
@@ -7,10 +7,9 @@ EXPOSE 8000
 
 FROM base AS development
 ENV NODE_ENV development
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm install --legacy-peer-deps
-RUN npm rebuild node-sass
-COPY .babelrc index.js nodemon.json ./
+COPY .babelrc index.js nodemon.json tsconfig.json ./
 COPY ./webpack ./webpack
 COPY client ./client
 COPY server ./server
@@ -23,8 +22,7 @@ RUN npm run build
 
 FROM base AS production
 ENV NODE_ENV=production
-COPY package.json package-lock.json index.js ./
+COPY package.json package-lock.json .npmrc index.js ./
 RUN npm install --production --legacy-peer-deps
-RUN npm rebuild node-sass
 COPY --from=build $APP_HOME/dist ./dist
 CMD ["npm", "run", "start:prod"]

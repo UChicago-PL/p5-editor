@@ -97,24 +97,6 @@ module.exports = [
               }
             }
           ]
-        },
-        {
-          test: /_console-feed.scss/,
-          use: {
-            loader: 'sass-extract-loader',
-            options: {
-              plugins: [{ plugin: 'sass-extract-js', options: { camelCase: false } }]
-            }
-          }
-        },
-        {
-          test: /classic.min.css/,
-          use: {
-            loader: 'sass-extract-loader',
-            options: {
-              plugins: [{ plugin: 'sass-extract-js', options: { camelCase: false } }]
-            }
-          }
         }
       ]
     },
