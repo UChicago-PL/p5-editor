@@ -8,6 +8,14 @@ router.get('/auth/gitlab/callback', (req, res, next) => {
   passport.authenticate('gitlab', { failureRedirect: '/login' }, (err, user) => {
     if (err) {
       // use query string param to show error;
+      if(err instanceof Error) {
+        console.log(`oauth error: ${err.message}`);
+      } else {
+        console.log(`oauth error: ${err}`);
+      }
+      if (err.oauthError) {
+        console.log('oauth error cause:', err.oauthError);
+      }
       res.redirect('/login?error=gitlab');
       return;
     }
