@@ -252,6 +252,7 @@ export function updateSettings(req, res) {
         user.password = req.body.newPassword;
         saveUser(res, user);
       });
+
     } else if (user.email !== req.body.email) {
       const ONE_DAY = 3600000 * 24; // 24 hours
       const EMAIL_VERIFY_TOKEN_EXPIRY_TIME = Date.now() + ONE_DAY;

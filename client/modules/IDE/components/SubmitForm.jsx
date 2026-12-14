@@ -7,22 +7,13 @@ import Button from '../../../common/Button';
 import { submitToGH } from '../../User/actions';
 import { trackEvent } from '../../../utils/analytics';
 
-function errorDisplay(submitState, classroomInvite) {
+function errorDisplay(submitState) {
   const content = JSON.stringify(submitState);
   if (submitState.err === 'Not Found') {
     return (
       <div className="flex-down">
         <div>Unable to submit because you have not accepted the assignment!</div>
-        {classroomInvite && (
-          <div>
-            {'Please '}
-            <a href={classroomInvite} target="_blank" rel="noreferrer">
-              Click here
-            </a>
-            {' to accept'}
-          </div>
-        )}
-        {!classroomInvite && <div>See Ed for additional instructions</div>}
+        <div>See Ed for additional instructions</div>
       </div>
     );
   }
@@ -52,18 +43,6 @@ function errorDisplay(submitState, classroomInvite) {
 function SubmitForm(props) {
   const { repos, project } = props;
   const [submitState, setSubmitState] = useState(false);
-  const [classroomInvite, setClassroomInvite] = useState(false);
-
-  useEffect(() => {
-    fetch('/editor/edition-classroom-invite')
-      .then((x) => x.json())
-      .then((x) => {
-        if (x.success && x.content) {
-          setClassroomInvite(x.content);
-        }
-      });
-  }, []);
-
   const dispatch = useDispatch();
 
   function getCurrentDueDate(repo) {
@@ -148,17 +127,6 @@ function SubmitForm(props) {
                 {notPassedDue && <div>{`This assignment is due at (${new Date(dueDate).toString()}).`}</div>}
               </div>
               <br />
-              {classroomInvite && (
-                <div>
-                  If you are having difficulty submitting please ensure that you have accepted the assignment
-                  for course by clicking{' '}
-                  <a href={classroomInvite} target="_blank" rel="noreferrer">
-                    here
-                  </a>
-                  .
-                </div>
-              )}
-              <br />
               <Button type="submit" disabled={invalid || submitting}>
                 Submit
               </Button>
@@ -174,7 +142,7 @@ function SubmitForm(props) {
               {!submitting &&
                 submitState &&
                 !submitState.success &&
-                errorDisplay(submitState, classroomInvite)}
+                errorDisplay(submitState)}
             </div>
           </form>
         );

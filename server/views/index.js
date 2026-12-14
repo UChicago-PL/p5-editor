@@ -49,7 +49,7 @@ export function renderIndex() {
         };
         window.process.env.TRANSLATIONS_ENABLED = ${
           process.env.TRANSLATIONS_ENABLED === 'true' ? true : false
-        }; 
+        };
 
       </script>
     </head>

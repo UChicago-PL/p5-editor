@@ -20,7 +20,6 @@ await mongoose.connection.collection('courseeditions').insertOne({
   name: values.name,
   simplePassword: values.password,
   projectNameTemplate: values['project-name-template'],
-  classroomInvite: "none",
   accessAllowed: true
 });
 await mongoose.disconnect();

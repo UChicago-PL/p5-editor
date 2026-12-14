@@ -77,21 +77,9 @@ export function getEditionForGitlab(gitlab) {
   });
 }
 
-function getClassroomInvite(req, res) {
-  if (!req.user || !req.user.gitlab || !req.user.gitlabToken) {
-    res.status(404).json({ success: false, message: 'You must be logged in to complete this action.' });
-    return;
-  }
-  const gitlab = req.user.gitlab;
-  getEditionForGitlab(gitlab)
-    .then((x) => res.status(200).json({ success: true, content: x.classroomInvite }))
-    .catch((e) => res.status(300).json({ success: false, message: `${e}` }));
-}
-
 const router = new Router();
 
 router.post('/edition-signup', isAuthenticated, editionSignUp);
 router.get('/get-editions', isAuthenticated, getEditions);
-router.get('/edition-classroom-invite', isAuthenticated, getClassroomInvite);
 
 export default router;
